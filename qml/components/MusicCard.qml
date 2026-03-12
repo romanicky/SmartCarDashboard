@@ -46,6 +46,16 @@ Rectangle {
         return (m < 10 ? "" + m : m) + ":" + (r < 10 ? "0" + r : r);
     }
 
+    PopupPlaylist {
+        id: playlistPopup
+        x: (parent.width - width) / 2 // Can giua musicCard
+        y: -height -20
+        playlistModel: musicPlayer.playlistModel
+        onItemSelected: (index) => {
+            musicPlayer.playTrackAtIndex(index)
+        }
+    }
+
     RowLayout {
         anchors.fill: parent
         anchors.margins: 12
@@ -192,7 +202,12 @@ Rectangle {
                     color: Theme.colors.buttonBackground
                     radius: 6
                 }
-                onClicked: musicCard.search()
+                onClicked: {
+                    if(!playlistPopup.opened) {
+                        playlistPopup.open()
+                        musicPlayer.searchMusic("")
+                    }
+                }
             }
 
             ToolButton {
@@ -205,7 +220,10 @@ Rectangle {
                     color: Theme.colors.buttonBackground
                     radius: 6
                 }
-                onClicked: musicCard.collapse()
+                onClicked: {
+                    if(playlistPopup.opened) playlistPopup.close()
+                    else playlistPopup.open()
+                }
             }
         }
     }

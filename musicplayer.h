@@ -20,6 +20,9 @@ public:
     Q_INVOKABLE void playMusic();
     Q_INVOKABLE void nextTrack();
     Q_INVOKABLE void previousTrack();
+    Q_INVOKABLE void playTrackAtIndex(int index);
+    Q_INVOKABLE void seek(qint64 position);
+    Q_INVOKABLE void searchMusic(const QString &keyword);
 
     Q_PROPERTY(bool readyPlay READ readyPlay NOTIFY readyPlayChanged)
     Q_PROPERTY(bool isPlaying READ isPlaying NOTIFY isPlayingChanged)
@@ -32,6 +35,7 @@ public:
     Q_PROPERTY(float progress READ progress NOTIFY progressChanged)
     Q_PROPERTY(QImage albumArt READ albumArt WRITE setAlbumArt NOTIFY albumArtChanged FINAL)
     Q_PROPERTY(QString thumbailSource READ thumbailSource NOTIFY albumArtChanged)
+    Q_PROPERTY(QVariantList playlistModel READ playlistModel NOTIFY playlistModelChanged )
 
     bool readyPlay() const
     {
@@ -53,14 +57,13 @@ public:
 
     qint64 duration() const;
 
-    Q_INVOKABLE void seek(qint64 position);
-
     float progress() const;
 
     QImage albumArt() const;
     void setAlbumArt(const QImage &newAlbumArt);
 
     QString thumbailSource() const;
+    QVariantList playlistModel() const;
 
 private:
     QString musicDirectory = QDir::homePath() + "/Downloads/resource/Music";
@@ -71,7 +74,7 @@ private:
 
     // Scan the music directory and populate the playlist
     void scanMusicDirectory();
-    void playTrackAtIndex(int index);
+
 
     bool m_isPlaying = false;
     bool m_readyPlay = false;
@@ -88,6 +91,9 @@ private:
     qint64 m_duration = 0;
 
     QImage m_albumArt;
+    QVariantList m_playlistModel;
+
+    QVariantList m_fullPlaylistModel;
 
 private slots:
     void loadMusicIntoPlayer();
@@ -106,6 +112,7 @@ signals:
     void durationChanged();
     void progressChanged();
     void albumArtChanged();
+    void playlistModelChanged();
 };
 
 #endif // MUSICPLAYER_H

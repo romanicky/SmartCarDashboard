@@ -90,11 +90,19 @@ void MusicPlayer::scanMusicDirectory()
     QFileInfoList fileList = dir.entryInfoList(nameFilters, QDir::Files);
 
     playlist.clear();
+    m_playlistModel.clear();
     for (const QFileInfo &fileInfo : fileList)
     {
         playlist.append(fileInfo.absoluteFilePath());
+
+        QVariantMap track;
+        track["title"] = fileInfo.baseName();
+        track["path"] = fileInfo.absoluteFilePath();
+        m_playlistModel.append(track);
     }
 
+    m_fullPlaylistModel = m_playlistModel;
+    emit playlistModelChanged();
     emit scanMusicDone();
 }
 
@@ -199,6 +207,11 @@ QString MusicPlayer::thumbailSource() const
     return "data:image/png;base64," + base64;
 }
 
+QVariantList MusicPlayer::playlistModel() const
+{
+    return m_playlistModel;
+}
+
 qint64 MusicPlayer::position() const
 {
     return m_position;
@@ -221,4 +234,22 @@ qint64 MusicPlayer::duration() const
 void MusicPlayer::seek(qint64 position)
 {
     mediaPlayer->setPosition(position);
+}
+
+void MusicPlayer::searchMusic(const QString &keyword)
+{
+    if (keyword.isEmpty()) {
+        m_playlistModel = m_fullPlaylistModel;
+    } else {
+        QVariantList filteredList;
+        for (const QVariant &item : m_fullPlaylistModel) {
+            QVariantMap track = item.toMap();
+            if (track["title"].toString().contains(keyword, Qt::CaseInsensitive)) {
+                filteredList.append(track);
+            }
+        }
+
+        m_playlistModel = filteredList;
+    }
+    emit playlistModelChanged();
 }
