@@ -12,6 +12,8 @@ Rectangle {
     radius: 15
     color: Theme.colors.card
 
+    property alias musicPlayerInstance: musicPlayer
+
     property url coverSource: "qrc:/qt/qml/SmartCarDashboard/asset/images/album_cover.png"
     property string title: "Mia & Sebastian's Theme"
     property string artist: "Justin Hurwitz"
@@ -34,6 +36,7 @@ Rectangle {
     signal previous
     signal search
     signal collapse
+    signal togglePlaylist
 
     MusicPlayer {
         id: musicPlayer
@@ -205,7 +208,7 @@ Rectangle {
                     color: Theme.colors.buttonBackground
                     radius: 6
                 }
-                onClicked: musicCard.collapse()
+                onClicked: musicCard.togglePlaylist()
             }
         }
     }

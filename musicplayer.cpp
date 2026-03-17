@@ -96,6 +96,7 @@ void MusicPlayer::scanMusicDirectory()
     }
 
     emit scanMusicDone();
+    emit playlistCountChanged();
 }
 
 void MusicPlayer::loadMusicIntoPlayer()
@@ -221,4 +222,32 @@ qint64 MusicPlayer::duration() const
 void MusicPlayer::seek(qint64 position)
 {
     mediaPlayer->setPosition(position);
+}
+
+int MusicPlayer::getPlaylistCount() const
+{
+    return playlist.count();
+}
+
+QString MusicPlayer::getTrackPath(int index) const
+{
+    if (index >= 0 && index < playlist.count())
+        return playlist.at(index);
+    return "";
+}
+
+QString MusicPlayer::getTrackTitle(int index) const
+{
+    if (index >= 0 && index < playlist.count())
+    {
+        QFileInfo fileInfo(playlist.at(index));
+        return fileInfo.baseName();
+    }
+    return "";
+}
+
+QString MusicPlayer::getTrackArtist(int index) const
+{
+    Q_UNUSED(index)
+    return "";
 }

@@ -11,6 +11,7 @@ Window {
     visible: true
 
     property bool showRunningView: CarInfo.gear === "D"
+    property bool showPlaylist: false
 
     // Timer to update theme based on current time (check every minute)
     Timer {
@@ -66,14 +67,33 @@ Window {
             }
 
             MusicCard {
+                id: musicCard
                 Layout.columnSpan: 2
                 Layout.fillWidth: true
                 Layout.preferredHeight: 150
+                onTogglePlaylist: {
+                    showPlaylist = !showPlaylist;
+                }
             }
         }
 
         // Bottom bar
         BottomBar {}
+    }
+
+    // Playlist overlay
+    Playlist {
+        id: playlist
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.bottom: parent.bottom
+        anchors.bottomMargin: showPlaylist ? 20 : -height - 20
+        width: parent.width - 40
+        z: 100
+        musicPlayer: musicCard.musicPlayerInstance
+
+        onClosePlaylist: {
+            showPlaylist = false;
+        }
     }
 
     Component {
