@@ -39,7 +39,7 @@ Rectangle {
             return "../../asset/wea/rain.png";
         }
         if (weatherCondition === "Cloudy") {
-            return ".../../asset/wea/cloud.png";
+            return "../../asset/wea/cloud.png";
         }
         if (currentHour >= 6 && currentHour < 8) {
             return "../../asset/wea/6h_8h.png";
@@ -235,7 +235,7 @@ Rectangle {
 
                 Text {
                     text: presentTemp.toFixed(1) + "℃"
-                    font.pixelSize: 20
+                    font.pixelSize: 40
                     font.bold: true
                     color: weatherCard.textcolor(currentHour)
                     style: Text.Outline

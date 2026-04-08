@@ -11,7 +11,7 @@ class CarDataReceiver : public QObject
 
 public:
     explicit CarDataReceiver(CarInfoModel *model, QObject *parent = nullptr);
-    void connectToSimulator(const QString &host = "127.0.0.1", quint16 port = 12345);
+    void connectToSimulator(const QString &host = "127.0.0.1", quint16 port = 12346);
 
 private slots:
     void onConnected();

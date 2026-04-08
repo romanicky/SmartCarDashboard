@@ -28,13 +28,12 @@ Rectangle {
 
     // Allow changing expand menu icon color externally
     property color expandMenuColor: Theme.colors.textMain
-    property int iconSize: 20
+    property int iconSize: 30
 
     signal play
     signal pause
     signal next
     signal previous
-    signal search
     signal collapse
     signal togglePlaylist
 
@@ -184,19 +183,6 @@ Rectangle {
         RowLayout {
             spacing: 24
             Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-
-            ToolButton {
-                id: searchMusic
-                icon.source: "../../asset/icons/search.svg"
-                icon.color: Theme.colors.textMain
-                icon.width: musicCard.iconSize
-                icon.height: musicCard.iconSize
-                background: Rectangle {
-                    color: Theme.colors.buttonBackground
-                    radius: 6
-                }
-                onClicked: musicCard.search()
-            }
 
             ToolButton {
                 id: expandMenu
