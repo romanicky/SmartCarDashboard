@@ -1,8 +1,12 @@
 #include "CarInfoModel.h"
+#include <QDebug>
+#include <QtMath>
 
 CarInfoModel::CarInfoModel(QObject *parent)
-    : QObject(parent)
+    : QObject(parent), m_capacityTimer(new QTimer(this))
 {
+    connect(m_capacityTimer, &QTimer::timeout, this, &CarInfoModel::updateCapacity);
+    m_capacityTimer->start(500); // Update every 500ms
 }
 
 QString CarInfoModel::vehicleName() const { return m_vehicleName; }
@@ -102,4 +106,39 @@ void CarInfoModel::setIsCharging(bool on)
         return;
     m_isCharging = on;
     emit isChargingChanged();
+}
+
+void CarInfoModel::updateCapacity()
+{
+    double newCapacity = m_capacity;
+
+    if (m_isCharging)
+    {
+        // Charging: increase by 1.0% per 500ms (roughly 12% per minute - 2x faster)
+        newCapacity += 1.0;
+        qDebug() << "Charging: capacity" << m_capacity << "->" << newCapacity;
+    }
+    else if (m_speed > 0)
+    {
+        // Driving: decrease based on speed
+        // At 200 km/h, consume capacity at reasonable rate
+        // Decreasing ~0.6% per 500ms at max speed (2x faster)
+        newCapacity -= (m_speed / 200.0) * 0.6;
+        qDebug() << "Driving (speed=" << m_speed << "): capacity" << m_capacity << "->" << newCapacity;
+    }
+
+    // Clamp capacity between 0 and 100
+    if (newCapacity < 0.0)
+        newCapacity = 0.0;
+    if (newCapacity > 100.0)
+        newCapacity = 100.0;
+
+    // Round to 2 decimal places
+    newCapacity = qRound(newCapacity * 100.0) / 100.0;
+
+    if (!qFuzzyCompare(m_capacity + 1.0, newCapacity + 1.0))
+    {
+        m_capacity = newCapacity;
+        emit capacityChanged();
+    }
 }

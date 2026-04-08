@@ -22,6 +22,8 @@
     <string>10.15</string>
     <key>NSCameraUsageDescription</key>
     <string>Smart Car Dashboard needs access to the camera to display the rear view when reversing.</string>
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>Smart Car Dashboard needs location permission to display the car position and map correctly.</string>
     <key>NSHighResolutionCapable</key>
     <true/>
     <key>NSPrincipalClass</key>

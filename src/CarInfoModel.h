@@ -2,6 +2,7 @@
 #define CARINFOMODEL_H
 
 #include <QObject>
+#include <QTimer>
 
 class CarInfoModel : public QObject
 {
@@ -68,6 +69,9 @@ signals:
     void rightSignalChanged();
     void isChargingChanged();
 
+private slots:
+    void updateCapacity();
+
 private:
     QString m_vehicleName;
     int m_speed = 0;
@@ -80,6 +84,7 @@ private:
     bool m_leftSignal = false;
     bool m_rightSignal = false;
     bool m_isCharging = false;
+    QTimer *m_capacityTimer;
 };
 
 #endif
