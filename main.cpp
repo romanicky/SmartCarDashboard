@@ -1,16 +1,20 @@
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
+#include<QQuickStyle>
 #include <QQmlContext>
 #include "src/CarInfoModel.h"
 #include "src/CarDataReceiver.h"
 #include "musicplayer.h"
+#include "mapcard.h"
 
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
 
     qmlRegisterType<MusicPlayer>("MusicPlayerlib", 1, 0, "MusicPlayer");
+    qmlRegisterType<MapController>("MapControllerlib", 1, 0, "MapController");
 
+    QQuickStyle::setStyle("Basic");
     QQmlApplicationEngine engine;
 
     auto *carInfo = new CarInfoModel(&app);

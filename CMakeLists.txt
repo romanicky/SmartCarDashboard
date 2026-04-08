@@ -5,7 +5,7 @@ project(SmartCarDashboard VERSION 0.1 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_AUTORCC ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Quick Network Location Positioning Multimedia)
+find_package(Qt6 REQUIRED COMPONENTS Quick Network Location QuickControls2 Positioning Multimedia)
 
 qt_standard_project_setup(REQUIRES 6.8)
 
@@ -70,6 +70,8 @@ qt_add_qml_module(appSmartCarDashboard
     RESOURCES asset/icons/left.svg asset/icons/right.svg
     RESOURCES asset/images/charge.png
     RESOURCES asset/images/charge.png
+    SOURCES mapcard.cpp
+    SOURCES mapcard.h
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
@@ -86,7 +88,7 @@ set_target_properties(appSmartCarDashboard PROPERTIES
 )
 
 target_link_libraries(appSmartCarDashboard
-    PRIVATE Qt6::Quick Qt6::Network Qt6::Location Qt6::Positioning Qt6::Multimedia
+    PRIVATE Qt6::Quick Qt6::Network Qt6::Location Qt6::Positioning Qt6::Multimedia Qt6::QuickControls2
 )
 
 include(GNUInstallDirs)
