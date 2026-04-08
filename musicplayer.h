@@ -20,6 +20,11 @@ public:
     Q_INVOKABLE void playMusic();
     Q_INVOKABLE void nextTrack();
     Q_INVOKABLE void previousTrack();
+    Q_INVOKABLE void playTrackAtIndex(int index);
+    Q_INVOKABLE int getPlaylistCount() const;
+    Q_INVOKABLE QString getTrackPath(int index) const;
+    Q_INVOKABLE QString getTrackTitle(int index) const;
+    Q_INVOKABLE QString getTrackArtist(int index) const;
 
     Q_PROPERTY(bool readyPlay READ readyPlay NOTIFY readyPlayChanged)
     Q_PROPERTY(bool isPlaying READ isPlaying NOTIFY isPlayingChanged)
@@ -32,6 +37,7 @@ public:
     Q_PROPERTY(float progress READ progress NOTIFY progressChanged)
     Q_PROPERTY(QImage albumArt READ albumArt WRITE setAlbumArt NOTIFY albumArtChanged FINAL)
     Q_PROPERTY(QString thumbailSource READ thumbailSource NOTIFY albumArtChanged)
+    Q_PROPERTY(int playlistCount READ getPlaylistCount NOTIFY playlistCountChanged)
 
     bool readyPlay() const
     {
@@ -71,7 +77,6 @@ private:
 
     // Scan the music directory and populate the playlist
     void scanMusicDirectory();
-    void playTrackAtIndex(int index);
 
     bool m_isPlaying = false;
     bool m_readyPlay = false;
@@ -106,6 +111,7 @@ signals:
     void durationChanged();
     void progressChanged();
     void albumArtChanged();
+    void playlistCountChanged();
 };
 
 #endif // MUSICPLAYER_H

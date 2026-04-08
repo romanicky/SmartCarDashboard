@@ -12,6 +12,8 @@ Rectangle {
     radius: 15
     color: Theme.colors.card
 
+    property alias musicPlayerInstance: musicPlayer
+
     property url coverSource: "qrc:/qt/qml/SmartCarDashboard/asset/images/album_cover.png"
     property string title: "Mia & Sebastian's Theme"
     property string artist: "Justin Hurwitz"
@@ -26,14 +28,14 @@ Rectangle {
 
     // Allow changing expand menu icon color externally
     property color expandMenuColor: Theme.colors.textMain
-    property int iconSize: 20
+    property int iconSize: 30
 
     signal play
     signal pause
     signal next
     signal previous
-    signal search
     signal collapse
+    signal togglePlaylist
 
     MusicPlayer {
         id: musicPlayer
@@ -183,19 +185,6 @@ Rectangle {
             Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
 
             ToolButton {
-                id: searchMusic
-                icon.source: "../../asset/icons/search.svg"
-                icon.color: Theme.colors.textMain
-                icon.width: musicCard.iconSize
-                icon.height: musicCard.iconSize
-                background: Rectangle {
-                    color: Theme.colors.buttonBackground
-                    radius: 6
-                }
-                onClicked: musicCard.search()
-            }
-
-            ToolButton {
                 id: expandMenu
                 icon.source: "../../asset/icons/expand_music.svg"
                 icon.color: Theme.colors.textMain
@@ -205,7 +194,7 @@ Rectangle {
                     color: Theme.colors.buttonBackground
                     radius: 6
                 }
-                onClicked: musicCard.collapse()
+                onClicked: musicCard.togglePlaylist()
             }
         }
     }

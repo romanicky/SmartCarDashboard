@@ -33,6 +33,7 @@ qt_add_qml_module(appSmartCarDashboard
     qml/components/GearButton.qml
     qml/components/CameraCard.qml
     qml/components/CarRunningCard.qml
+    qml/components/Playlist.qml
 
     RESOURCES
     qml/themes/qmldir
